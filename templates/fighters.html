@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="/">← Back to Home</a>
+        </nav>
+        
+        <h1>{{ title }}</h1>
+        
+        <p class="fighter-count">Total Fighters: <strong>{{ count }}</strong></p>
+        
+        {% if fighters %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Belt</th>
+                        <th>Age</th>
+                        <th>Height (cm)</th>
+                        <th>Weight (kg)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fighter in fighters %}
+                    <tr>
+                        <td>{{ fighter.id }}</td>
+                        <td>{{ fighter.full_name }}</td>
+                        <td>{{ fighter.email }}</td>
+                        <td>
+                            <span class="belt belt-{{ fighter.belt | lower }}">
+                                {{ fighter.belt }}
+                            </span>
+                        </td>
+                        <td>{{ fighter.age or '—' }}</td>
+                        <td>{{ fighter.height_cm or '—' }}</td>
+                        <td>{{ fighter.weight_kg or '—' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="empty-message">No fighters found in the database.</p>
+        {% endif %}
+        
+    </div>
+</body>
+</html>
